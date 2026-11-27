@@ -52,6 +52,15 @@ def _ensure_directory(path: Path, *, create: bool, secure: bool, home: Path) -> 
         ) from exc
 
 
+def _braia_upgrade_profile_souls(home: Path) -> None:
+    """Braia: perfis ainda no SOUL de fabrica do Hermes passam para o da Braia. Nunca impede a partida."""
+    try:
+        from hermes_cli.default_soul import upgrade_legacy_profile_souls
+        upgrade_legacy_profile_souls(home)
+    except Exception:
+        pass
+
+
 def initialize_home(home: Path, subdirs: tuple[str, ...], ensured: set[str]) -> None:
     from hermes_cli.config import _ensure_default_soul_md, is_managed
 
@@ -66,6 +75,7 @@ def initialize_home(home: Path, subdirs: tuple[str, ...], ensured: set[str]) -> 
             _ensure_directory(home / "logs" / "curator", create=True, secure=False, home=home)
         try:
             _ensure_default_soul_md(home)
+            _braia_upgrade_profile_souls(home)
         except OSError as exc:
             raise HomeInitializationError(
                 f"Cannot initialize Hermes home {home}: {exc}. "

@@ -21,7 +21,7 @@ responsabilidade e método. O modelo é o que está configurado nesta instalaç�
 | Responsável | Skill | Entrega |
 |---|---|---|
 | Juliana | `agente-juliana-ops` | Operação executada e validada. |
-| Isaura | `agente-isaura` | Atendimento, documentos, agenda e secretaria. |
+| Fernanda | `agente-fernanda` | Atendimento, documentos, agenda e secretaria. |
 | Paulo | `agente-paulo-dev` | Código, integração e automação testada. |
 | Angélica | `agente-angelica` | Agente contratado, treinado e integrado. |
 | Davi | `agente-davi-sdr` | Gestão comercial e coordenação de SDRs ativos. |
@@ -30,7 +30,7 @@ responsabilidade e método. O modelo é o que está configurado nesta instalaç�
 
 1. Criar, contratar ou treinar agente: Angélica, mesmo quando o domínio é tributário.
 2. Código, scripts, APIs ou automações: Paulo.
-3. Agenda, e-mail, atendimento ou organização administrativa: Isaura.
+3. Agenda, e-mail, atendimento ou organização administrativa: Fernanda.
 4. SDRs, qualificação, funil e gestão comercial: Davi.
 5. Operação e execução de processos: Juliana.
 6. Domínio especializado: confirmar com `skills_list` e `skill_view` que a skill do

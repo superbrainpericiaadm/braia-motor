@@ -60,9 +60,11 @@ def _wings(*glyphs) -> list[list[str]]:
 _HERMES_BRANDING: dict[str, str] = _branding(
     "Hermes", "☤", "Goodbye! ☤", prompt="❯", help_header="(^_^)? Available Commands")
 
+_SKIN_PADRAO = "braia"   # unica skin embutida; o app trata o nome "default" como aposentado
+
 _BUILTIN_SKINS: dict[str, dict[str, Any]] = {
     # Braia (Super Brain): a unica skin embutida nesta copia do Hermes.
-    "default": {'name': 'default',
+    "braia": {'name': 'braia',
      'description': 'BRAIA · SuperBrain',
      'colors': {'background': '#0A1C28',
                 'banner_border': '#D4142C',
@@ -203,7 +205,7 @@ _BUILTIN_SKINS: dict[str, dict[str, Any]] = {
 }
 
 _active_skin: Optional[SkinConfig] = None
-_active_skin_name: str = "default"
+_active_skin_name: str = _SKIN_PADRAO
 # Routed multiplex profiles: (name, skin) per home key. ``display.skin`` and ``<home>/skins/*.yaml``
 # are per profile, and the relay display name / TUI skin payload are read under each profile's
 # override — one module slot would be last-writer-wins across profiles. Unscoped keeps the module slot.
@@ -242,7 +244,7 @@ def _load_skin_from_yaml(path: Path) -> Optional[dict[str, Any]]:
 
 def _build_skin_config(data: dict[str, Any]) -> SkinConfig:
     """Build a SkinConfig from a raw dict (built-in or loaded from YAML)."""
-    default = _BUILTIN_SKINS["default"]
+    default = _BUILTIN_SKINS[_SKIN_PADRAO]
     skin_name = str(data.get("name", "unknown"))
 
     def section(key: str) -> dict[str, Any]:
@@ -288,7 +290,7 @@ def load_skin(name: str) -> SkinConfig:
     data = _load_skin_from_yaml(user_file) if user_file.is_file() else None
     if not data and name not in _BUILTIN_SKINS:
         logger.warning("Skin '%s' not found, using default", name)
-    return _build_skin_config(data or _BUILTIN_SKINS.get(name) or _BUILTIN_SKINS["default"])
+    return _build_skin_config(data or _BUILTIN_SKINS.get(name) or _BUILTIN_SKINS[_SKIN_PADRAO])
 
 
 def get_active_skin() -> SkinConfig:
@@ -324,15 +326,15 @@ def get_active_skin_name() -> str:
     home_key = _routed_home_key()
     if home_key is not None:
         entry = _active_skin_by_home.get(home_key)
-        return entry[0] if entry else "default"
+        return entry[0] if entry else _SKIN_PADRAO
     return _active_skin_name
 
 
 def init_skin_from_config(config: dict) -> None:
     """Initialize the active skin from CLI config at startup."""
     display = config.get("display") or {}
-    skin_name = display.get("skin", "default") if isinstance(display, dict) else "default"
-    set_active_skin(skin_name.strip() if isinstance(skin_name, str) and skin_name.strip() else "default")
+    skin_name = display.get("skin", _SKIN_PADRAO) if isinstance(display, dict) else _SKIN_PADRAO
+    set_active_skin(skin_name.strip() if isinstance(skin_name, str) and skin_name.strip() else _SKIN_PADRAO)
 
 
 def _active_branding(key: str, fallback: str) -> str:

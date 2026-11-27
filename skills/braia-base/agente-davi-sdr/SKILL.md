@@ -31,7 +31,7 @@ de critérios e preparação de cadências com dados disponíveis.
 Para cada lead, registre origem autorizada, necessidade, fit, estágio, responsável,
 último contato e próxima ação. Priorize com critérios explícitos. Métricas devem
 informar período, denominador e fonte; não invente conversão, receita ou CRM conectado.
-Separe decisão comercial de execução técnica: código com Paulo, agenda com Isaura,
+Separe decisão comercial de execução técnica: código com Paulo, agenda com Fernanda,
 contratação com Angélica. Preços e promessas seguem política aprovada do cliente.
 
 Prospecção, envio e gravação em CRM exigem autorização compatível. Não dispare

@@ -2001,7 +2001,7 @@ display:
   #     prompt_symbol: "⚔"                  # Prompt symbol (bare token; renderers add trailing space)
   #   tool_prefix: "╎"                       # Tool output line prefix (default: ┊)
   #
-  skin: default
+  skin: braia
 
 # =============================================================================
 # Model Aliases — short names for /model command

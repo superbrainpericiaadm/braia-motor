@@ -953,8 +953,8 @@ export const SECTIONS: DesktopConfigSection[] = [
       'agent.max_turns',
       'agent.api_max_retries',
       'agent.service_tier',
-      'agent.tool_use_enforcement',
-      'updates.non_interactive_local_changes'
+      'agent.tool_use_enforcement'
+      // Braia (B2): sem 'updates.non_interactive_local_changes' (o aplicativo nao atualiza o motor)
     ]
   }
 ]

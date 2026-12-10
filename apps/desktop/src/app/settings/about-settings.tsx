@@ -15,6 +15,7 @@ import {
   $desktopVersion,
   $prestageUpdates,
   $updateStatus,
+  BRAIA_SEM_ATUALIZACAO,
   checkBackendUpdates,
   refreshDesktopVersion,
   refreshPrestagePreference,
@@ -22,6 +23,8 @@ import {
   type UpdateTarget
 } from '@/store/updates'
 import { packagedUpdateChannel, sourceUpdateChannel, sourceUpdateTrack } from '@/store/updates-channel'
+
+const BRAIA_MENSAGEM_ATUALIZACAO = 'Esta Braia é atualizada pela SuperBrain. Fale com o suporte.'
 
 import { MachineVersionList } from './machine-version-rows'
 import { SectionHeading, SettingsContent, ToggleRow } from './primitives'
@@ -82,7 +85,7 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
     void refreshDesktopVersion()
     void refreshPrestagePreference()
 
-    if (showBackend) {
+    if (showBackend && !BRAIA_SEM_ATUALIZACAO) {
       void checkBackendUpdates()
     }
   }, [connection, showBackend])
@@ -103,22 +106,33 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
     <SettingsContent>
       <VersionHero version={version} />
       <div className="mx-auto mt-4 w-full max-w-2xl">
-        {!cloudOwned.client && (
+        {BRAIA_SEM_ATUALIZACAO ? (
           <>
             <SectionHeading icon={RefreshCw} title={t.settings.about.updates} />
-            <div className="grid gap-3" id={settingElementId(SETTING_IDS.about.updates)}>
-              <UpdateStatusCard target="client" version={version} />
-              <UpdateChannelRow />
-              <PrestageUpdatesRow />
-              {/* Client and remote backend updates are independent. Only the client has release notes. */}
-              {showBackend && <UpdateStatusCard showReleaseNotes={false} target="backend" version={version} />}
-              {showBackend && (
-                <UpdateChannelRow
-                  target="backend"
-                  title={hasClientChannel ? t.settings.about.channel.backendTitle : undefined}
-                />
-              )}
-            </div>
+            <p className="text-sm text-muted-foreground" data-braia-sem-atualizacao="">
+              {BRAIA_MENSAGEM_ATUALIZACAO}
+            </p>
+          </>
+        ) : (
+          <>
+            {!cloudOwned.client && (
+              <>
+                <SectionHeading icon={RefreshCw} title={t.settings.about.updates} />
+                <div className="grid gap-3" id={settingElementId(SETTING_IDS.about.updates)}>
+                  <UpdateStatusCard target="client" version={version} />
+                  <UpdateChannelRow />
+                  <PrestageUpdatesRow />
+                  {/* Client and remote backend updates are independent. Only the client has release notes. */}
+                  {showBackend && <UpdateStatusCard showReleaseNotes={false} target="backend" version={version} />}
+                  {showBackend && (
+                    <UpdateChannelRow
+                      target="backend"
+                      title={hasClientChannel ? t.settings.about.channel.backendTitle : undefined}
+                    />
+                  )}
+                </div>
+              </>
+            )}
           </>
         )}
         {version && <VersionDetails target={detailsTarget} version={version} />}

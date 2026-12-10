@@ -544,10 +544,10 @@ export const en: Translations = {
     compressDeferredDone: 'Context compression finished',
     backendOutOfDateTitle: 'Backend out of date',
     backendOutOfDateMessage:
-      'Your Hermes backend is older than this desktop build and may not work correctly. Update to align them.',
+      'A SuperBrain vai atualizar sua Braia. Se o aviso continuar, fale com o suporte.',
     desktopOutOfDateTitle: 'Hermes app out of date',
     desktopOutOfDateMessage:
-      'This Hermes app is older than the backend it is connected to and may not work correctly. Update the app to align them.',
+      'A SuperBrain vai atualizar sua Braia. Se o aviso continuar, fale com o suporte.',
     updateDesktopApp: 'Update app',
     installMethodUnsupportedTitle: 'Unsupported install method',
     updateHermes: 'Update Hermes',
@@ -4206,7 +4206,7 @@ export const en: Translations = {
     manualPickedUpBackend: 'The backend picks up the new version after the update completes.',
     guiSkewTitle: 'Update the desktop app',
     guiSkewBody:
-      'The backend was updated, but this desktop app package wasn’t changed. Update or reinstall the Hermes desktop app (your AppImage / .deb / .rpm) to match.',
+      'A SuperBrain vai atualizar sua Braia. Se o aviso continuar, fale com o suporte.',
     copy: 'Copy',
     copied: 'Copied',
     done: 'Done',

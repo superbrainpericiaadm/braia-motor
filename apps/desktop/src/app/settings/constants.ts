@@ -833,8 +833,8 @@ export const SECTIONS: DesktopConfigSection[] = [
       'delegation.max_iterations',
       'delegation.max_concurrent_children',
       'delegation.child_timeout_seconds',
-      'delegation.reasoning_effort',
-      'updates.non_interactive_local_changes'
+      'delegation.reasoning_effort'
+      // Braia (B2): sem 'updates.non_interactive_local_changes' (o aplicativo nao atualiza o motor)
     ]
   }
 ]

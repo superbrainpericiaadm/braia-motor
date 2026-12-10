@@ -6,7 +6,9 @@ import { VersionDetails } from '@/components/version-details'
 import { useI18n } from '@/i18n'
 import { RefreshCw } from '@/lib/icons'
 import { $connection } from '@/store/session'
-import { $desktopVersion, checkBackendUpdates, refreshDesktopVersion } from '@/store/updates'
+import { $desktopVersion, BRAIA_SEM_ATUALIZACAO, checkBackendUpdates, refreshDesktopVersion } from '@/store/updates'
+
+const BRAIA_MENSAGEM_ATUALIZACAO = 'Esta Braia é atualizada pela SuperBrain. Fale com o suporte.'
 
 import { SectionHeading, SettingsContent } from './primitives'
 import { SETTING_IDS, settingElementId } from './settings-manifest'
@@ -45,7 +47,7 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
   useEffect((): void => {
     void refreshDesktopVersion()
 
-    if (remote) {
+    if (remote && !BRAIA_SEM_ATUALIZACAO) {
       void checkBackendUpdates()
     }
   }, [connection, remote])
@@ -56,9 +58,17 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
       <div className="mx-auto mt-4 w-full max-w-2xl">
         <SectionHeading icon={RefreshCw} title={t.settings.about.updates} />
         <div className="grid gap-3" id={settingElementId(SETTING_IDS.about.updates)}>
-          <UpdateStatusCard target="client" />
-          {/* Client and remote backend updates are independent. Only the client has release notes. */}
-          {remote && <UpdateStatusCard showReleaseNotes={false} target="backend" />}
+          {BRAIA_SEM_ATUALIZACAO ? (
+            <p className="text-sm text-muted-foreground" data-braia-sem-atualizacao="">
+              {BRAIA_MENSAGEM_ATUALIZACAO}
+            </p>
+          ) : (
+            <>
+              <UpdateStatusCard target="client" />
+              {/* Client and remote backend updates are independent. Only the client has release notes. */}
+              {remote && <UpdateStatusCard showReleaseNotes={false} target="backend" />}
+            </>
+          )}
         </div>
         {version && <VersionDetails version={version} />}
         {includeUninstall && <UninstallSection />}

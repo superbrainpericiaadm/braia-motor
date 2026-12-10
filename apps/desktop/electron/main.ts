@@ -624,6 +624,9 @@ import { isPackagedInstallPath as isPackagedInstallPathUnderRoots } from './work
 import { readWslWindowsClipboardImage } from './wsl-clipboard-image'
 import { resolvePickerDefaultPath, setActiveGatewayProfile, setWslBridgeProfileState } from './wsl-path-bridge'
 
+// Braia: trava de atualizacao sempre ligada neste motor (ramo braia-prod), com ou sem a variavel de marca.
+const BRAIA_TRAVA_ATUALIZACAO = true
+
 const IDENTITY_APP_NAME: string | null = applyDesktopIdentity(app)
 const USER_DATA_OVERRIDE: string | undefined = process.env.HERMES_DESKTOP_USER_DATA_DIR
 
@@ -6790,7 +6793,8 @@ function buildApplicationMenu() {
       label: APP_NAME,
       submenu: [
         { label: `About ${APP_NAME}`, click: () => showAboutPanelFresh() },
-        checkForUpdatesItem,
+        // Braia (B2): sem "Verificar atualizacoes" no menu; quem atualiza e a SuperBrain.
+        ...(BRAIA_TRAVA_ATUALIZACAO ? [] : [checkForUpdatesItem]),
         { type: 'separator' },
         { role: 'services' },
         { type: 'separator' },
@@ -6914,7 +6918,7 @@ function buildApplicationMenu() {
   template.push({
     label: 'Help',
     role: 'help',
-    submenu: [checkForUpdatesItem]
+    submenu: BRAIA_TRAVA_ATUALIZACAO ? [{ label: `About ${APP_NAME}`, click: () => showAboutPanelFresh() }] : [checkForUpdatesItem]
   })
 
   return Menu.buildFromTemplate(template)
@@ -16258,9 +16262,6 @@ ipcMain.handle('hermes:gateway:ws-url-for', async (_event, payload) => {
 // fleet fan-out below, this path owns the remote serve lifecycle: it gates new
 // dials, drains only exact Desktop-owned processes, runs the launcher outside
 // those serves, proves the correlated receipt, and restores every prior scope.
-// Braia: trava de atualizacao sempre ligada neste motor (ramo braia-prod), com ou sem a variavel de marca.
-const BRAIA_TRAVA_ATUALIZACAO = true
-
 async function requestManagedSshUpdate(rawId) {
   const connectionId = String(rawId || '').trim()
   // Braia: o aplicativo nunca atualiza a VPS. Quem atualiza e a SuperBrain (imagem nova por digest).

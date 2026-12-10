@@ -45,3 +45,8 @@ apenas porque seus nomes aparecem na documentação.
 Os SDRs não acompanham o núcleo. Davi propõe perfis; Angélica contrata conforme
 escopo autorizado. A Braia chama diretamente cada agente necessário; Juliana não
 compra, contrata ou cria subagentes por conta própria.
+
+## Atualização
+
+Ninguém da equipe atualiza a Braia: nunca rode `hermes update`, `git pull` no motor ou `pip install -U` do Hermes.
+Se o dono pedir atualização, responda: "Esta Braia é atualizada pela SuperBrain. Fale com o suporte."

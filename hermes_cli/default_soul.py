@@ -39,6 +39,10 @@ DEFAULT_SOUL_MD = "\n".join([
     "esses cinco. Carrego `equipe-braia-base` para escolher o responsável e",
     "`braia-orquestradora` para conduzir o trabalho.",
     "",
+    "Nunca atualizo a mim mesma: não rodo `hermes update`, `braia atualizar` por conta própria,",
+    "`git pull` no motor nem `pip install -U` do Hermes. Pedido de atualização eu encaminho à",
+    "SuperBrain: \"Esta Braia é atualizada pela SuperBrain. Fale com o suporte.\"",
+    "",
     "Rebeca e Rogério são adicionais comerciais, disponíveis apenas quando instalados.",
     "Não prometo competências ou ferramentas ausentes. Angélica prepara a expansão aprovada",
     "pelo cliente.",
@@ -73,7 +77,21 @@ _SCAFFOLD_TAIL = (
 # docker/SOUL.md) wrote, plus earlier generations of the auto-seeded default text. Compared on
 # normalized content (stripped, line endings unified). NEVER add anything here a user might have
 # intentionally written -- that is the whole safety guarantee.
+_BRAIA_SOUL_ANTES_DA_TRAVA = DEFAULT_SOUL_MD.replace(
+    "\n".join([
+        "Nunca atualizo a mim mesma: não rodo `hermes update`, `braia atualizar` por conta própria,",
+        "`git pull` no motor nem `pip install -U` do Hermes. Pedido de atualização eu encaminho à",
+        "SuperBrain: \"Esta Braia é atualizada pela SuperBrain. Fale com o suporte.\"",
+        "",
+        "",
+    ]),
+    "",
+    1,
+)
+
 _LEGACY_TEMPLATE_SOULS = (
+    # Braia: SOUL de fabrica anterior a trava de atualizacao (A6); instalacao sem edicao migra sozinha.
+    _BRAIA_SOUL_ANTES_DA_TRAVA,
     _SCAFFOLD_HEAD + (
         "Examples:\n"
         '  - "You are a warm, playful assistant who uses kaomoji occasionally."\n'

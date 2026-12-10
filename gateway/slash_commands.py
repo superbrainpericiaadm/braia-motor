@@ -1277,10 +1277,19 @@ class GatewaySlashCommandsMixin(
                     return t("gateway.update.platform_not_messaging")
             except Exception:
                 return t("gateway.update.platform_not_messaging")
+        project_root = Path(__file__).parent.parent.resolve()
+        # Braia: portao unico de atualizacao ANTES de disparar qualquer processo ou marcador.
+        # detect_install_method diz "git" num checkout e deixaria seguir; o portao nao.
+        try:
+            from hermes_cli.update_contract import evaluate_update_admission, record_refusal_receipt
+            refusal = evaluate_update_admission(project_root)
+            if refusal is not None:
+                record_refusal_receipt(refusal)
+                return f"✗ {refusal.message}"
+        except Exception:
+            return "✗ Esta Braia é atualizada pela SuperBrain. Fale com o suporte."
         if is_managed():
             return f"✗ {format_managed_message('update Hermes Agent')}"
-
-        project_root = Path(__file__).parent.parent.resolve()
 
         # Not a git-managed install (docker/nix/desktop-app/source): refuse
         # with the steward's own update mechanism instead of git-pulling a

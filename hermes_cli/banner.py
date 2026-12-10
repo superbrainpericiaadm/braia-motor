@@ -279,6 +279,15 @@ def prefetch_update_check():
     if _skip_background_prefetch():
         _update_check_done.set()
         return
+    # Braia: sem consulta de atualizacao e sem convite "run hermes update" no banner.
+    try:
+        from hermes_cli.config import get_project_root
+        from hermes_cli.update_contract import evaluate_update_admission
+        if evaluate_update_admission(get_project_root()) is not None:
+            _update_check_done.set()
+            return
+    except Exception:
+        pass
 
     def _run():
         global _update_result

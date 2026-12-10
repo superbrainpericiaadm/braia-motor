@@ -114,6 +114,8 @@ function isUpdateToastSnoozed(): boolean {
 //     (approval/clarify/sudo/secret/vault/MCP setup); a v6 backend's
 //     `<kind>.request` notifications would never render a card.
 export const REQUIRED_BACKEND_CONTRACT = 8
+/** Braia: atualizacao so pelo canal da SuperBrain. */
+export const BRAIA_SEM_ATUALIZACAO = true
 const SKEW_TOAST_ID = 'backend-contract-skew'
 const GUI_SKEW_TOAST_ID = 'gui-contract-skew'
 // The contract check runs on every session.resume (applyRuntimeInfo), so
@@ -1211,7 +1213,8 @@ function runPassiveChecks(): void {
 
 /** Wire up background polling + progress streaming. Idempotent. */
 export function startUpdatePoller(): void {
-  if (pollerStarted || typeof window === 'undefined') {
+  // Braia: o aplicativo nao consulta versao nova nem oferece atualizar (quem atualiza e a SuperBrain).
+  if (BRAIA_SEM_ATUALIZACAO || pollerStarted || typeof window === 'undefined') {
     return
   }
 

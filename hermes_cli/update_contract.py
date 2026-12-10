@@ -16,9 +16,21 @@ from hermes_cli.steward import STEWARD_APT_TERMUX, STEWARD_DESKTOP, STEWARD_DOCK
 
 logger = logging.getLogger(__name__)
 
-COMMIT_BUILD_UPDATE_MESSAGE = (
-    "This build doesn't get updates. Ask the developer who gave it to you for a new build."
-)
+# Braia: a mensagem de recusa e a da SuperBrain (o cliente nunca aplica atualizacao).
+# A string tambem esta em locales/*.yaml (update.braia_refusal) para as superficies traduzidas.
+BRAIA_UPDATE_MESSAGE = "Esta Braia é atualizada pela SuperBrain. Fale com o suporte."
+COMMIT_BUILD_UPDATE_MESSAGE = BRAIA_UPDATE_MESSAGE
+
+
+def is_braia_install(project_root: Path) -> bool:
+    """True quando este codigo e o motor da Braia (traz a equipe de fabrica em skills/braia-base).
+
+    Defesa extra: mesmo sem install-stamp.json (instalador interrompido, checkout manual), o motor
+    da Braia nunca se atualiza sozinho. So a SuperBrain publica versao nova (canal braia-prod)."""
+    try:
+        return (Path(project_root) / "skills" / "braia-base" / "equipe-braia-base" / "SKILL.md").is_file()
+    except Exception:
+        return False
 
 
 def is_commit_build(project_root: Path) -> bool:
@@ -87,6 +99,8 @@ def evaluate_update_admission(project_root: Path) -> Optional[UpdateRefusal]:
     """
     if is_commit_build(project_root):
         return UpdateRefusal("commit-build", COMMIT_BUILD_UPDATE_MESSAGE, "")
+    if is_braia_install(project_root):
+        return UpdateRefusal("commit-build", BRAIA_UPDATE_MESSAGE, "")
 
     # Layer 1: baked provenance marker — authoritative when present.
     try:

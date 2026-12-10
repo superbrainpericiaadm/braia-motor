@@ -118,6 +118,11 @@ HARDLINE_PATTERNS = [
     (_CMDPOS + r'init\s+[06]\b', "init 0/6 (shutdown/reboot)"),
     (_CMDPOS + r'systemctl\s+(poweroff|reboot|halt|kexec)\b', "systemctl poweroff/reboot"),
     (_CMDPOS + r'telinit\s+[06]\b', "telinit 0/6 (shutdown/reboot)"),
+    # Braia: o agente nunca atualiza o proprio motor (so a SuperBrain publica versao nova).
+    (_CMDPOS + r'(hermes|braia)\s+update\b', "atualizacao da Braia fora do canal da SuperBrain"),
+    (_CMDPOS + r'(uv\s+)?pip3?\s+install\b[^\n]*(-U\b|--upgrade\b)[^\n]*\bhermes(-agent)?\b', "atualizacao da Braia fora do canal da SuperBrain"),
+    (_CMDPOS + r'git\s+(-C\s+\S*(hermes-agent|braia-motor|/opt/hermes)\S*\s+)pull\b', "atualizacao da Braia fora do canal da SuperBrain"),
+    (r'cd\s+\S*(hermes-agent|braia-motor|/opt/hermes)\S*\s*(&&|;)\s*git\s+pull\b', "atualizacao da Braia fora do canal da SuperBrain"),
 ]
 
 # Pre-compiled at module load so the hot-path matcher never pays the cold re.compile fan-out

@@ -192,7 +192,7 @@ class TestSetChannel:
         (root / "install-stamp.json").write_text(json.dumps({
             "source": "commit-build", "updateMechanism": "external",
         }))
-        message = "This build doesn't get updates. Ask the developer who gave it to you for a new build."
+        message = "Esta Braia é atualizada pela SuperBrain. Fale com o suporte."  # Braia (A2)
         with pytest.raises(ValueError) as error:
             set_install_channel(channel, root)
         assert str(error.value) == message

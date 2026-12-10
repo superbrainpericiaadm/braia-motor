@@ -2395,6 +2395,15 @@ def _update_preflight_handled(args) -> bool:
     from hermes_cli.config import is_managed, managed_error
     from hermes_cli.update_channel import handle_metadata_args
 
+    # Braia: --set-channel, --channel, --branch e --check tambem sao recusados, ANTES de
+    # handle_metadata_args (que gravaria o canal em update.installs). So --install-id (leitura) passa.
+    if not getattr(args, "install_id", False):
+        from hermes_cli.update_contract import evaluate_update_admission, record_refusal_receipt
+        _braia_refusal = evaluate_update_admission(PROJECT_ROOT)
+        if _braia_refusal is not None and _braia_refusal.code == "commit-build":
+            print(_braia_refusal.message)
+            record_refusal_receipt(_braia_refusal)
+            sys.exit(2)
     if handle_metadata_args(args, PROJECT_ROOT):
         sys.exit(0)
     if is_managed():

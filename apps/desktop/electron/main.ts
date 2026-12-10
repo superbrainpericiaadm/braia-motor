@@ -16258,8 +16258,15 @@ ipcMain.handle('hermes:gateway:ws-url-for', async (_event, payload) => {
 // fleet fan-out below, this path owns the remote serve lifecycle: it gates new
 // dials, drains only exact Desktop-owned processes, runs the launcher outside
 // those serves, proves the correlated receipt, and restores every prior scope.
+// Braia: trava de atualizacao sempre ligada neste motor (ramo braia-prod), com ou sem a variavel de marca.
+const BRAIA_TRAVA_ATUALIZACAO = true
+
 async function requestManagedSshUpdate(rawId) {
   const connectionId = String(rawId || '').trim()
+  // Braia: o aplicativo nunca atualiza a VPS. Quem atualiza e a SuperBrain (imagem nova por digest).
+  if (process.env.BRAIA_DESKTOP_BRAND === 'braia' || BRAIA_TRAVA_ATUALIZACAO) {
+    return refusedManagedSshUpdate(connectionId, crypto.randomUUID(), 'Esta Braia é atualizada pela SuperBrain. Fale com o suporte.')
+  }
   const existing = managedConnectionUpdates.get(connectionId)
 
   if (existing) {
@@ -16310,6 +16317,10 @@ ipcMain.handle('hermes:connections:update-managed', async (_event, rawId) => req
 // app's own update pipeline; Desktop-managed SSH uses the transactional
 // drain/update/restore lifecycle; URL remotes POST their backend updater.
 ipcMain.handle('hermes:connections:update-all', async (_event, payload) => {
+  if (process.env.BRAIA_DESKTOP_BRAND === 'braia' || BRAIA_TRAVA_ATUALIZACAO) {
+    // Braia: nenhuma conexao e atualizada pelo aplicativo
+    return { ok: false, refused: true, message: 'Esta Braia é atualizada pela SuperBrain. Fale com o suporte.', results: [] }
+  }
   const registry = readDesktopConnectionsRegistry()
 
   // Optional renderer-side exclusions: the everything-update flow dispatches

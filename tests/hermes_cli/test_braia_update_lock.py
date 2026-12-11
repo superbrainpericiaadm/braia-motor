@@ -5,7 +5,7 @@ import pytest
 
 from hermes_cli import update_contract as uc
 from hermes_cli import default_soul as ds
-from tools.approval_detection import detect_hardline_command
+from approval.detection.patterns import detect_hardline_command  # Hermes 1.0.2: tools.approval_detection mudou para approval.detection.patterns
 
 ROOT = Path(__file__).resolve().parents[2]
 

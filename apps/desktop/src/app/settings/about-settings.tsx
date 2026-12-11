@@ -181,7 +181,12 @@ function RedesignAbout({ clientOwned, includeUninstall, remote, showBackend, ver
           id={settingElementId(SETTING_IDS.about.updates)}
           remote={remote}
         />
-        {(hasClientChannel || hasBackendChannel || hasPrestage) && (
+        {BRAIA_SEM_ATUALIZACAO && (
+          <p className="text-sm text-muted-foreground" data-braia-sem-atualizacao="">
+            {BRAIA_MENSAGEM_ATUALIZACAO}
+          </p>
+        )}
+        {!BRAIA_SEM_ATUALIZACAO && (hasClientChannel || hasBackendChannel || hasPrestage) && (
           <SettingsGroup title={t.settings.about.updates}>
             <SettingsCard>
               {!clientOwned && <UpdateChannelRow />}

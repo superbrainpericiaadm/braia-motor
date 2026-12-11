@@ -176,7 +176,9 @@ class Beat:
 
 BEATS: tuple[Beat, ...] = (
     Beat("name", lambda facts, picks: {}, picks=("name",), value="name"),
-    Beat("theme", lambda facts, picks: {"picker": "accent"}, picks=("accent", "mode"), value="accent"),
+    # Braia: cor travada pela SuperBrain; a etapa de cor nunca aparece (fica marcada como pulada).
+    Beat("theme", lambda facts, picks: {"picker": "accent"}, picks=("accent", "mode"), value="accent",
+         when=lambda facts, picks: False),
     Beat("layout", lambda facts, picks: {"options": list(LAYOUT_OPTIONS)}, picks=("layout",), value="layout",
          values=lambda facts, picks: _option_ids(LAYOUT_OPTIONS)),
     Beat("connectors", lambda facts, picks: {}, picks=("connected", "newly_connected")),

@@ -84,8 +84,12 @@ export function closeSharedMetricsDetails(): void {
 }
 
 /** The first-run offer is still unanswered for the focused profile. */
+// Braia (C2, Hermes 1.0.2): a pergunta de estatisticas de uso nunca aparece (janela, faixa do chat e guia de
+// primeira abertura passam por aqui). A coleta continua desligada de fabrica (telemetry.shared_metrics.enabled/send = false).
+export const BRAIA_SEM_PERGUNTA_METRICAS = true
+
 export function sharedMetricsOfferPending(consent: SharedMetricsConsent | null): boolean {
-  return consent?.decided === false
+  return !BRAIA_SEM_PERGUNTA_METRICAS && consent?.decided === false
 }
 
 /** Record a first-run answer; the strip and the dialog retire as soon as the backend reports it decided. */

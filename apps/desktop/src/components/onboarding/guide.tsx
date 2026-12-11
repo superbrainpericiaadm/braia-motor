@@ -27,7 +27,12 @@ import {
   resumeOnboarding,
   saveGuideStep
 } from '@/store/setup-guide'
-import { answerSharedMetricsOffer, type SharedMetricsChoice, type SharedMetricsConsent } from '@/store/shared-metrics'
+import {
+  answerSharedMetricsOffer,
+  sharedMetricsOfferPending,
+  type SharedMetricsChoice,
+  type SharedMetricsConsent
+} from '@/store/shared-metrics'
 import { $setupGuideOnboarding } from '@/store/shell-policy'
 import { useTheme } from '@/themes/context'
 import type { FreeTierStatus } from '@/types/hermes'
@@ -284,7 +289,7 @@ export function SetupGuide({ ctx }: { ctx: OnboardingContext }) {
             </div>
             <StartupPreferenceSection autostart={autostart} disabled={busy} />
             <p className="text-sm text-muted-foreground">{copy.privacy}</p>
-            {consent?.decided === false && (
+            {sharedMetricsOfferPending(consent) && (
               <div className="grid gap-3">
                 <h2 className="font-medium">{t.sharedMetrics.consentTitle}</h2>
                 <p className="text-sm text-muted-foreground">{t.sharedMetrics.stripBody}</p>

@@ -4232,6 +4232,11 @@ async function releaseBackendLock(updateRoot: string, tag: string): Promise<{ un
 // Detection (checkUpdates / commit changelog / "N behind") stays in the UI;
 // only this apply action changed.
 async function applyUpdates(): Promise<UpdaterApplyResultWire> {
+  // Braia: trava no proprio aplicador, para todo caminho que chegue aqui.
+  if (BRAIA_TRAVA_ATUALIZACAO) {
+    return { ok: false, error: 'apply-failed', message: 'Esta Braia é atualizada pela SuperBrain. Fale com o suporte.' }
+  }
+
   return updateOperation.apply(async (): Promise<UpdaterApplyResultWire> => {
     updateInFlight = true
     let handedOff: boolean = false

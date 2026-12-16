@@ -24,7 +24,7 @@ import {
 import { notify, notifyError } from '@/store/notifications'
 import { $connection } from '@/store/session'
 import { usePortalShell } from '@/store/shell-variant'
-import { $updateStatus, openUpdateOverlayFor, startActiveUpdate } from '@/store/updates'
+import { $updateStatus, BRAIA_SEM_ATUALIZACAO, openUpdateOverlayFor, startActiveUpdate } from '@/store/updates'
 
 import { connectionTargetKey } from '../../../electron/connection-target'
 
@@ -163,6 +163,11 @@ export async function updateMachine(
   s: Translations['settings']['connections'],
   cancelLabel: string
 ): Promise<void> {
+  // Braia: quem atualiza e a SuperBrain.
+  if (BRAIA_SEM_ATUALIZACAO) {
+    return
+  }
+
   if (version?.state === 'known' && version.viaApp) {
     startActiveUpdate('client')
 
@@ -274,7 +279,7 @@ export function useUpdateAllMachines(connections: readonly DesktopRegistryConnec
     }
   }, [connections, locale, redesign, s, t.common.cancel, updateAll, versionCopy])
 
-  return { available: Boolean(updateAll) && connections.length > 1, busy, run }
+  return { available: !BRAIA_SEM_ATUALIZACAO && Boolean(updateAll) && connections.length > 1, busy, run }
 }
 
 /** A row's waiting update: its badge and, when the app may update that machine, its Update action. */
@@ -287,7 +292,7 @@ export function MachineUpdateAction({ row }: { row: DesktopRegistryConnection })
   // This device's update is the app's: a release already staged in the background installs on restart.
   const staged = Boolean(useStore($updateStatus)?.preparedVersion) && version?.state === 'known' && version.viaApp
 
-  if (!badge || version?.state !== 'known') {
+  if (BRAIA_SEM_ATUALIZACAO || !badge || version?.state !== 'known') {
     return null
   }
 

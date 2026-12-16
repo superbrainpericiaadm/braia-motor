@@ -16,6 +16,7 @@ import {
   $backendUpdateStatus,
   $backendUpdateStatusScope,
   backendStatusScopeKey,
+  BRAIA_SEM_ATUALIZACAO,
   checkBackendUpdates,
   checkUpdates,
   openUpdateOverlayFor,
@@ -61,6 +62,10 @@ function WindowBackendUpdateAction({ badge }: { badge: null | string }) {
   const copy = useMachineVersionCopy()
   const { view } = useUpdateStatusView('backend')
   const wait = useStore($backendUpdateWait)
+
+  if (BRAIA_SEM_ATUALIZACAO) {
+    return null
+  }
 
   if (view.applying) {
     return (

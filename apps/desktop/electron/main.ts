@@ -16259,13 +16259,12 @@ ipcMain.handle(
     }))
 )
 
-ipcMain.handle('hermes:updates:apply', async (_event, payload) =>
-  applyUpdates().catch(error => ({
-    ok: false,
-    error: 'apply-failed',
-    message: error?.message || String(error)
-  }))
-)
+// Braia: o aplicativo nunca aplica atualizacao; quem publica versao nova e a SuperBrain.
+ipcMain.handle('hermes:updates:apply', async () => ({
+  ok: false,
+  error: 'apply-failed',
+  message: 'Esta Braia é atualizada pela SuperBrain. Fale com o suporte.'
+}))
 
 ipcMain.handle('hermes:updates:channel:set', async (_event, name: unknown): Promise<UpdaterStatusWire> => {
   assertSourceUpdateChannel(INSTALL_STAMP)
